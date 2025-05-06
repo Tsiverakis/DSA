@@ -27,11 +27,11 @@ PriorityQueue pqueue_create(CompareFunc compare, DestroyFunc destroy_value, Vect
 	PriorityQueue pq = malloc(sizeof(struct priority_queue));
 	pq->set = set_create(compare_ints, NULL);
 	
-	if(values != NULL){
+	if(values != NULL){// elenxei oti to values den einai keno
 		VectorNode node = vector_first(values);
 		while(node != VECTOR_EOF){
 			set_insert(pq->set,vector_node_value(values, node));
-			node = vector_next(values, node);
+			node = vector_next(values, node);//proxwraei to node sto values gia na mpei to epomeno stoixeio
 		}
 	}
 	return pq;
@@ -42,26 +42,26 @@ int pqueue_size(PriorityQueue pqueue) {
 }
 
 Pointer pqueue_max(PriorityQueue pqueue) {
-	Pointer max = set_node_value(pqueue->set, set_last(pqueue->set));
+	Pointer max = set_node_value(pqueue->set, set_last(pqueue->set));	// to teleytaio stoixeio toy set einai kai to max
 	return max;
 }
 
 PriorityQueueNode pqueue_max_node(PriorityQueue pqueue) {
-	PriorityQueueNode node = (PriorityQueueNode)set_last(pqueue->set);
+	PriorityQueueNode node = (PriorityQueueNode)set_last(pqueue->set);	//epistrefei to node to last(max)
 	return node;
 }
 
 PriorityQueueNode pqueue_insert(PriorityQueue pqueue, Pointer value) {
-	set_insert(pqueue->set, value);
-	PriorityQueueNode node = (PriorityQueueNode)set_find_node(pqueue->set, value);
+	set_insert(pqueue->set, value);  //prosthetei to stoixeio
+	PriorityQueueNode node = (PriorityQueueNode)set_find_node(pqueue->set, value);  //briskei to stoixeio poy prosthese kai epiistrefei to node toy
 	return node;
 }
 
 void pqueue_remove(PriorityQueue pqueue, PriorityQueueNode node) {
-	SetNode node1 = (SetNode)node;
+	SetNode node1 = (SetNode)node;  //allasei to pq node se set node
 	Pointer value = set_node_value(pqueue->set, node1);
 	bool a = set_remove(pqueue->set, value);
-	if(!a){
+	if(!a){  // elenxos kai ekthpwsh katallhloy mynhmatos an den afairethei stoixeio
 		printf("value not found\n");
 	}
 

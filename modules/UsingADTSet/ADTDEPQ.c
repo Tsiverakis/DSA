@@ -17,11 +17,11 @@ DEPQ depq_create(CompareFunc compare, DestroyFunc destroy_value, Vector values){
     DEPQ depq = malloc(sizeof(struct depq));
 	depq->set = set_create(compare_ints, NULL);
 
-    if(values != NULL){
+    if(values != NULL){// elenxei oti to values den einai keno
 		VectorNode node = vector_first(values);
 		while(node != VECTOR_EOF){
 			set_insert(depq->set,vector_node_value(values, node));
-			node = vector_next(values, node);
+			node = vector_next(values, node); //proxwraei to node sto values gia na mpei to epomeno stoixeio
 		}
 	}
 	
@@ -31,15 +31,13 @@ DEPQ depq_create(CompareFunc compare, DestroyFunc destroy_value, Vector values){
 // Επιστρέφει τον αριθμό στοιχείων που περιέχει η ουρά depq
 
 int depq_size(DEPQ depq){
-
     return set_size(depq->set);
-
 }
 
 // Επιστρέφει το μεγαλύτερο στοιχείο της ουράς (μη ορισμένο αποτέλεσμα αν η ουρά είναι κενή)
 
 Pointer depq_max(DEPQ depq){
-    Pointer max = set_node_value(depq->set, set_last(depq->set));
+    Pointer max = set_node_value(depq->set, set_last(depq->set));  // to teleytaio stoixeio toy set einai kai to max
 	return max;
 }
 
@@ -47,7 +45,7 @@ Pointer depq_max(DEPQ depq){
 // Επιστρέφει το μικρότερο στοιχείο της ουράς (μη ορισμένο αποτέλεσμα αν η ουρά είναι κενή)
 
 Pointer depq_min(DEPQ depq){
-    Pointer min = set_node_value(depq->set, set_first(depq->set));
+    Pointer min = set_node_value(depq->set, set_first(depq->set));  //to prwto stoixeio toy set einai kai to min
 	return min;
 }
 
@@ -64,7 +62,7 @@ void depq_insert(DEPQ depq, Pointer value){
 void depq_remove_max(DEPQ depq){
 	Pointer value = set_node_value(depq->set, set_last(depq->set));
 	bool a = set_remove(depq->set, value);
-	if(!a){
+	if(!a){  // elenxos kai ekthpwsh katallhloy mynhmatos an den afairethei stoixeio
 		printf("value not found\n");
 	}
 
@@ -75,7 +73,7 @@ void depq_remove_max(DEPQ depq){
 void depq_remove_min(DEPQ depq){
     Pointer value = set_node_value(depq->set, set_first(depq->set));
 	bool a = set_remove(depq->set, value);
-	if(!a){
+	if(!a){  // elenxos kai ekthpwsh katallhloy mynhmatos an den afairethei stoixeio
 		printf("value not found\n");
 	} 
 }
