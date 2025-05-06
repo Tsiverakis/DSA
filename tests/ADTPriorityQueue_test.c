@@ -6,7 +6,7 @@
 //////////////////////////////////////////////////////////////////
 
 #include "acutest.h"			// Απλή βιβλιοθήκη για unit testing
-
+#include <stdio.h>
 #include "ADTPriorityQueue.h"
 
 // θέτει τα στοιχεία του πίνακα array  σε τυχαία σειρά
@@ -26,7 +26,7 @@ int* create_int(int value) {
 	return p;
 }
 
-int compare_ints(Pointer a, Pointer b) {
+static int compare_ints(Pointer a, Pointer b) {
 	return *(int*)a - *(int*)b;
 }
 
@@ -49,7 +49,6 @@ void test_create(void) {
 	pqueue = pqueue_create(compare_ints, free, values);
 	TEST_ASSERT(pqueue != NULL);
 	TEST_ASSERT(pqueue_size(pqueue) == 4);
-
 	TEST_ASSERT(*(int*)pqueue_max(pqueue) == 3);
 	pqueue_remove(pqueue, pqueue_max_node(pqueue));
 	TEST_ASSERT(*(int*)pqueue_max(pqueue) == 2);
