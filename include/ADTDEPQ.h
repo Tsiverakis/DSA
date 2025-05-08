@@ -25,7 +25,7 @@ typedef struct depq_node* DEPQNode;
 // Δημιουργεί και επιστρέφει μια νέα ουρά προτεραιότητας, της οποίας τα στοιχεία συγκρίνονται με βάση τη συνάρτηση compare.
 // Αν destroy_value != NULL, τότε καλείται destroy_value(value) κάθε φορά που αφαιρείται ένα στοιχείο.
 
-DEPQ depq_create(CompareFunc compare, DestroyFunc destroy_value, Vector values);
+DEPQ depq_create(CompareFunc compare, DestroyFunc destroy_value);
 
 // Επιστρέφει τον αριθμό στοιχείων που περιέχει η ουρά depq
 

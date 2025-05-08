@@ -14,7 +14,7 @@ static int compare_ints(Pointer a, Pointer b) {
 }
 
 void test_create(void) {
-    DEPQ depq = depq_create(compare_ints, NULL, NULL);
+    DEPQ depq = depq_create(compare_ints, NULL);
 
     TEST_ASSERT(depq != NULL);
     TEST_ASSERT(depq_size(depq) == 0);
@@ -28,7 +28,11 @@ void test_create(void) {
     vector_insert_last(values, create_int(2));
     vector_insert_last(values, create_int(3));
 
-    depq = depq_create(compare_ints, free, values);
+    depq = depq_create(compare_ints, free);
+    for(int i = 0; i<4; i++){// eisagegh twn values sto depq
+        depq_insert(depq, vector_get_at(values, i));
+    }
+
     TEST_ASSERT(depq != NULL);
     TEST_ASSERT(depq_size(depq) == 4);
     TEST_ASSERT(*(int*)depq_max(depq) == 3);
@@ -45,7 +49,7 @@ void test_create(void) {
 }
 
 void test_insert(void) {
-    DEPQ depq = depq_create(compare_ints, NULL, NULL);
+    DEPQ depq = depq_create(compare_ints, NULL);
     int N = 1000;
     int* array = malloc(N * sizeof(*array));
 
@@ -64,7 +68,7 @@ void test_insert(void) {
 
 // Έλεγχος διαγραφής μέγιστου στοιχείου
 void test_remove_max(void) {
-    DEPQ depq = depq_create(compare_ints, free, NULL);
+    DEPQ depq = depq_create(compare_ints, free);
 
     // prosthikh stoixeiwn
     int N = 10;
@@ -88,7 +92,7 @@ void test_remove_max(void) {
 
 // elenxos diagrafhs toy min
 void test_remove_min(void) {
-    DEPQ depq = depq_create(compare_ints, free, NULL);
+    DEPQ depq = depq_create(compare_ints, free);
 
     // prosthetei stoixeia
     int N = 10;

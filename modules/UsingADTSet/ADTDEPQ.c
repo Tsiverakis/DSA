@@ -13,17 +13,9 @@ static int compare_ints(Pointer a, Pointer b) {
 	return *(int*)a - *(int*)b;
 }
 
-DEPQ depq_create(CompareFunc compare, DestroyFunc destroy_value, Vector values){
+DEPQ depq_create(CompareFunc compare, DestroyFunc destroy_value){
     DEPQ depq = malloc(sizeof(struct depq));
 	depq->set = set_create(compare_ints, NULL);
-
-    if(values != NULL){// elenxei oti to values den einai keno
-		VectorNode node = vector_first(values);
-		while(node != VECTOR_EOF){
-			set_insert(depq->set,vector_node_value(values, node));
-			node = vector_next(values, node); //proxwraei to node sto values gia na mpei to epomeno stoixeio
-		}
-	}
 	
 	return depq;
 }
@@ -82,7 +74,7 @@ void depq_remove_min(DEPQ depq){
 // destroy_value. Επιστρέφει την προηγούμενη τιμή της συνάρτησης.
 
 DestroyFunc depq_set_destroy_value(DEPQ depq, DestroyFunc destroy_value){
-    return NULL;
+    return set_set_destroy_value(depq->set, destroy_value);
 }
 
 // Ελευθερώνει όλη τη μνήμη που δεσμεύει η ουρά depq.
