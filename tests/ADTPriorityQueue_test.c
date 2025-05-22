@@ -53,8 +53,8 @@ void test_create(void) {
 	pqueue_remove(pqueue, pqueue_max_node(pqueue));
 	TEST_ASSERT(*(int*)pqueue_max(pqueue) == 2);
 
-	vector_destroy(values);
 	pqueue_destroy(pqueue);
+	vector_destroy(values);  // Destroy the vector after the queue is destroyed
 }	
 
 void test_insert(void) {

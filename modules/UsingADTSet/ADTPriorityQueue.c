@@ -14,8 +14,10 @@
 // Ενα PriorityQueue είναι pointer σε αυτό το struct
 struct priority_queue {
 	Set set;		// το Set στο οποίο αποθηκεύουμε τα στοιχεία
-	// ...
+	DestroyFunc destroy_value;
+	CompareFunc compare;
 };
+
 
 static int compare_ints(Pointer a, Pointer b) {
 	return *(int*)a - *(int*)b;
@@ -26,6 +28,7 @@ static int compare_ints(Pointer a, Pointer b) {
 PriorityQueue pqueue_create(CompareFunc compare, DestroyFunc destroy_value, Vector values) {
 	PriorityQueue pq = malloc(sizeof(struct priority_queue));
 	pq->set = set_create(compare_ints, NULL);
+	pq->destroy_value = destroy_value;
 	
 	if(values != NULL){// elenxei oti to values den einai keno
 		VectorNode node = vector_first(values);
@@ -73,10 +76,22 @@ Pointer pqueue_node_value(PriorityQueue pqueue, PriorityQueueNode node) {
 }
 
 DestroyFunc pqueue_set_destroy_value(PriorityQueue pqueue, DestroyFunc destroy_value) {
-	return NULL;
+	DestroyFunc old = pqueue->destroy_value;
+	pqueue->destroy_value = destroy_value;
+	return old;
 }
 
 void pqueue_destroy(PriorityQueue pqueue) {
+
+	if (pqueue->destroy_value != NULL) {
+		SetNode node = set_first(pqueue->set);
+		while (node != SET_EOF) {
+			Pointer value = set_node_value(pqueue->set, node);
+			free(value);  // Free each stored value
+			node = set_next(pqueue->set, node);
+		}
+	}
+
 	set_destroy(pqueue->set);
 	free(pqueue);
 }
