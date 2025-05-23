@@ -52,7 +52,7 @@ static void node_swap(PriorityQueue pqueue, int node_id1, int node_id2) {
     vector_set_at(pqueue->nodes, node_id1 - 1, node2);
     vector_set_at(pqueue->nodes, node_id2 - 1, node1);
 
-    node1->pos = node_id2;
+    node1->pos = node_id2;//enhmerwnontai katallhla ta pos kai twn dyo nodes
     node2->pos = node_id1;
 }
 
@@ -143,8 +143,6 @@ Pointer pqueue_max(PriorityQueue pqueue) {
 }
 
 PriorityQueueNode pqueue_max_node(PriorityQueue pqueue) {
-    if (pqueue_size(pqueue) == 0)
-        return NULL;
     return vector_get_at(pqueue->nodes, 0);
 }
 
@@ -152,7 +150,7 @@ PriorityQueueNode pqueue_insert(PriorityQueue pqueue, Pointer value) {
 	// Προσθέτουμε την τιμή στο τέλος το σωρού
     vector_insert_last(pqueue->values, value);
 
-    PriorityQueueNode node = malloc(sizeof(PriorityQueueNode));
+    PriorityQueueNode node = malloc(sizeof(PriorityQueueNode));//ftiaxnei ena node iso me to pq size (to int*) kai to prosthetei sto nodes
     node->pos = pqueue_size(pqueue);
     vector_insert_last(pqueue->nodes, node);
 
@@ -164,8 +162,8 @@ PriorityQueueNode pqueue_insert(PriorityQueue pqueue, Pointer value) {
 }
 
 void pqueue_remove(PriorityQueue pqueue, PriorityQueueNode node) {
-    int pos = node->pos;
-    int last = pqueue_size(pqueue);
+	//h remove exei thn idia logikh me thn remove max
+    int pos = node->pos, last = pqueue_size(pqueue);
 
     if (pqueue->destroy_value)
         pqueue->destroy_value(vector_get_at(pqueue->values, pos - 1));
@@ -176,10 +174,8 @@ void pqueue_remove(PriorityQueue pqueue, PriorityQueueNode node) {
     vector_remove_last(pqueue->nodes);
     vector_remove_last(pqueue->values);
 
-    if (pos <= pqueue_size(pqueue)) {
-        bubble_down(pqueue, pos);
-        bubble_up(pqueue, pos);
-    }
+    bubble_down(pqueue, pos);
+
 }
 
 Pointer pqueue_node_value(PriorityQueue pqueue, PriorityQueueNode node) {
