@@ -6,7 +6,8 @@
 // Ενα PriorityQueue είναι pointer σε αυτό το struct
 struct depq {
 	Set set;		// το Set στο οποίο αποθηκεύουμε τα στοιχεία
-	// ...
+	DestroyFunc destroy_value;
+	CompareFunc compare;
 };
 
 static int compare_ints(Pointer a, Pointer b) {

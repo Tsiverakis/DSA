@@ -40,16 +40,16 @@ PriorityQueue pqueue_create(CompareFunc compare, DestroyFunc destroy_value, Vect
 	return pq;
 }
 
-int pqueue_size(PriorityQueue pqueue) {
+int pqueue_size(PriorityQueue pqueue) {//O(1)
 	return set_size(pqueue->set);
 }
 
-Pointer pqueue_max(PriorityQueue pqueue) {
+Pointer pqueue_max(PriorityQueue pqueue) {//O(1)
 	Pointer max = set_node_value(pqueue->set, set_last(pqueue->set));	// to teleytaio stoixeio toy set einai kai to max
 	return max;
 }
 
-PriorityQueueNode pqueue_max_node(PriorityQueue pqueue) {
+PriorityQueueNode pqueue_max_node(PriorityQueue pqueue) {//O(1)
 	PriorityQueueNode node = (PriorityQueueNode)set_last(pqueue->set);	//epistrefei to node to last(max)
 	return node;
 }
