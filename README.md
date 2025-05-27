@@ -25,15 +25,17 @@ k: μέγεθος παραθύρου στην KPQ
 ### Priority Queue
 Υλοποίηση: set-AVL Tree
 
-pqueue_create:O(nlogn)
-pqueue_size:O(1)
-pqueue_max:O(logn)
-pqueue_max_node:O(logn)
-pqueue_insert:O(logn)
-pqueue_remove:O(logn)
-pqueue_node_value:O(1)
-pqueue_set_destroy_value:O(1)
-pqueue_destroy:O(n)
+| Συνάρτηση                | Πολυπλοκότητα |
+|--------------------------|--------------|
+| pqueue_create            | O(nlogn)     |
+| pqueue_size              | O(1)         |
+| pqueue_max               | O(logn)      |
+| pqueue_max_node          | O(logn)      |
+| pqueue_insert            | O(logn)      |
+| pqueue_remove            | O(logn)      |
+| pqueue_node_value        | O(1)         |
+| pqueue_set_destroy_value | O(1)         |
+| pqueue_destroy           | O(n)         |
 
 ### Double Ended Priority Queue
 Υλοποίηση: set-AVL Tree
@@ -51,7 +53,6 @@ depq_destroy:O(n)
 ### k-Priority Queue
 Υλοποίηση: DEPQ,PriorityQueue
 
-k= depq size,n=pq
 kpq_create:O(1)
 kpq_size:O(1)
 kpq_max:O(logk)
