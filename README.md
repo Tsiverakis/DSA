@@ -40,39 +40,45 @@ k: μέγεθος παραθύρου στην KPQ
 ### Double Ended Priority Queue
 Υλοποίηση: set-AVL Tree
 
-depq_create:O(1)
-depq_size:O(1)
-depq_max:O(logn)
-depq_min:O(logn)
-depq_insert:O(logn)
-depq_remove_max:O(logn)
-depq_remove_min: O(logn)
-depq_set_destroy_value:O(1)
-depq_destroy:O(n)
+| Συνάρτηση                | Πολυπλοκότητα |
+|--------------------------|--------------|
+| depq_create              | O(1)         |
+| depq_size                | O(1)         |
+| depq_max                 | O(logn)      |
+| depq_min                 | O(logn)      |
+| depq_insert              | O(logn)      |
+| depq_remove_max          | O(logn)      |
+| depq_remove_min          | O(logn)      |
+| depq_set_destroy_value   | O(1)         |
+| depq_destroy             | O(n)         |
 
 ### k-Priority Queue
 Υλοποίηση: DEPQ,PriorityQueue
 
-kpq_create:O(1)
-kpq_size:O(1)
-kpq_max:O(logk)
-kpq_k_th:O(logk)
-kpq_insert:O(logn)
-kpq_remove_max:O(logn)
-kpq_set_destroy_value:O(1)
-kpq_destroy:O(n)
+| Συνάρτηση                | Πολυπλοκότητα |
+|--------------------------|--------------|
+| kpq_create               | O(1)         |
+| kpq_size                 | O(1)         |
+| kpq_max                  | O(logk)      |
+| kpq_k_th                 | O(logk)      |
+| kpq_insert               | O(logn)      |
+| kpq_remove_max           | O(logn)      |
+| depq_set_destroy_value   | O(1)         |
+| depq_destroy             | O(n)         |
 
 ### Priority Queue
 Υλοποίηση: heap
 
-pqueue_create:O(nlogn)
-pqueue_size:O(1)
-pqueue_max:O(1)
-pqueue_max_node:O(1)
-pqueue_insert:O(logn)
-pqueue_remove:O(logn)
-pqueue_node_value:O(1)
-pqueue_remove_max:O(logn)
-pqueue_set_destroy_value:O(1)
-pqueue_destroy:O(n)
+| Συνάρτηση                | Πολυπλοκότητα |
+|--------------------------|--------------|
+| pqueue_create            | O(nlogn)     |
+| pqueue_size              | O(1)         |
+| pqueue_max               | O(1)         |
+| pqueue_max_node          | O(1)         |
+| pqueue_insert            | O(logn)      |
+| pqueue_remove            | O(logn)      |
+| pqueue_node_value        | O(1)         |
+| pqueue_remove_max        | O(logn)      |
+| pqueue_set_destroy_value | O(1)         |
+| pqueue_destroy           | O(n)         |
 
