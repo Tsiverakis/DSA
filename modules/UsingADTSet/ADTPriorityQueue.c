@@ -83,15 +83,6 @@ DestroyFunc pqueue_set_destroy_value(PriorityQueue pqueue, DestroyFunc destroy_v
 
 void pqueue_destroy(PriorityQueue pqueue) {
 
-	if (pqueue->destroy_value != NULL) {
-		SetNode node = set_first(pqueue->set);
-		while (node != SET_EOF) {
-			Pointer value = set_node_value(pqueue->set, node);
-			free(value);  // Free each stored value
-			node = set_next(pqueue->set, node);
-		}
-	}
-
 	set_destroy(pqueue->set);
 	free(pqueue);
 }

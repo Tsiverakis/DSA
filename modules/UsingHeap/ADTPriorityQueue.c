@@ -42,12 +42,12 @@ static Pointer node_value(PriorityQueue pqueue, int node_id) {
 
 static void node_swap(PriorityQueue pqueue, int node_id1, int node_id2) {
 	// τα node_ids είναι 1-based, το node_id αποθηκεύεται στη θέση node_id - 1
-    Pointer value1 = node_value(pqueue, node_id1);
+    Pointer value1 = node_value(pqueue, node_id1);//swap sto values
     Pointer value2 = node_value(pqueue, node_id2);
     vector_set_at(pqueue->values, node_id1 - 1, value2);
     vector_set_at(pqueue->values, node_id2 - 1, value1);
 
-    PriorityQueueNode node1 = vector_get_at(pqueue->nodes, node_id1 - 1);
+    PriorityQueueNode node1 = vector_get_at(pqueue->nodes, node_id1 - 1);//swap sto nodes
     PriorityQueueNode node2 = vector_get_at(pqueue->nodes, node_id2 - 1);
     vector_set_at(pqueue->nodes, node_id1 - 1, node2);
     vector_set_at(pqueue->nodes, node_id2 - 1, node1);
@@ -150,7 +150,7 @@ PriorityQueueNode pqueue_insert(PriorityQueue pqueue, Pointer value) {
 	// Προσθέτουμε την τιμή στο τέλος το σωρού
     vector_insert_last(pqueue->values, value);
 
-    PriorityQueueNode node = malloc(sizeof(PriorityQueueNode));//ftiaxnei ena node iso me to pq size (to int*) kai to prosthetei sto nodes
+    PriorityQueueNode node = malloc(sizeof(PriorityQueueNode));//ftiaxnei ena node iso me to pq size kai to prosthetei sto nodes
     node->pos = pqueue_size(pqueue);
     vector_insert_last(pqueue->nodes, node);
 
@@ -162,19 +162,18 @@ PriorityQueueNode pqueue_insert(PriorityQueue pqueue, Pointer value) {
 }
 
 void pqueue_remove(PriorityQueue pqueue, PriorityQueueNode node) {
-	//h remove exei thn idia logikh me thn remove max
+	//h remove exei thn idia logikh me thn remove max, alla anti gia to prwto stoixeio leitoyrgei me to stoixeio sthn thesh pos
     int pos = node->pos, last = pqueue_size(pqueue);
 
     if (pqueue->destroy_value)
         pqueue->destroy_value(vector_get_at(pqueue->values, pos - 1));
 
-    node_swap(pqueue, pos, last);
+    node_swap(pqueue, pos, last);//metakinei to stoixeio sto telos toy vector
 
-    free(vector_get_at(pqueue->nodes, last - 1));
-    vector_remove_last(pqueue->nodes);
-    vector_remove_last(pqueue->values);
+    vector_remove_last(pqueue->nodes);//afairei thn thesh stoy stoixeioy apo to nodes
+    vector_remove_last(pqueue->values);//afairei to stoixeio apo to values
 
-    bubble_down(pqueue, pos);
+    bubble_down(pqueue, pos);//ftiaxnei thn diatajh toy vector
 
 }
 
